@@ -81,7 +81,7 @@
     "binary_sensor": {
       "push": { "name": "Push-підключення" },
       "connected": { "name": "Зв'язок" },
-      "mains_failure": { "name": "Відсутнє живлення 220 В" },
+      "mains_failure": { "name": "Відсутнє живлення" },
       "lock_released": { "name": "Замок" }
     },
     "button": {
