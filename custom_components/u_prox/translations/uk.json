@@ -1,0 +1,170 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Сервер U-Prox",
+        "description": "Підключення до сервера СКУД U-Prox Web. Для керування дверима користувачу потрібне право «Охоронець: керування дверима».",
+        "data": {
+          "host": "Адреса",
+          "port": "Порт",
+          "ssl": "Використовувати HTTPS",
+          "verify_ssl": "Перевіряти SSL-сертифікат",
+          "username": "Ім'я користувача",
+          "password": "Пароль"
+        },
+        "data_description": {
+          "host": "IP-адреса або ім'я сервера U-Prox Web.",
+          "port": "Порт вебсервісу, типово 40001."
+        }
+      },
+      "no_door_control": {
+        "title": "Немає прав на керування дверима",
+        "description": "Користувач {username} не має прав на керування дверима на цьому сервері. Двері й контролери відстежуватимуться, але сутності керування дверима не буде створено."
+      },
+      "reauth_confirm": {
+        "title": "Повторний вхід до {title}",
+        "description": "Сервер відхилив збережені облікові дані.",
+        "data": {
+          "username": "Ім'я користувача",
+          "password": "Пароль"
+        }
+      },
+      "reconfigure": {
+        "title": "Адреса сервера",
+        "data": {
+          "host": "Адреса",
+          "port": "Порт",
+          "ssl": "Використовувати HTTPS",
+          "verify_ssl": "Перевіряти SSL-сертифікат"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не вдалося підключитися до вебсервісу U-Prox.",
+      "invalid_auth": "Неправильне ім'я користувача або пароль.",
+      "unsupported_version": "Ця версія сервера U-Prox не підтримується.",
+      "unknown": "Неочікувана помилка."
+    },
+    "abort": {
+      "already_configured": "Цей сервер уже додано.",
+      "reauth_successful": "Облікові дані оновлено.",
+      "reconfigure_successful": "Адресу сервера оновлено."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Параметри U-Prox",
+        "data": {
+          "scan_interval": "Інтервал опитування без push",
+          "resync_interval": "Інтервал повної звірки",
+          "api_profile": "Профіль API"
+        },
+        "data_description": {
+          "scan_interval": "Використовується, лише поки push-підключення недоступне.",
+          "resync_interval": "Як часто перечитувати всі дані, коли push працює.",
+          "api_profile": "Залиште «Автоматично», якщо немає особливих причин."
+        }
+      }
+    }
+  },
+  "selector": {
+    "api_profile": {
+      "options": {
+        "auto": "Автоматично",
+        "v1_6": "U-Prox Web 1.6",
+        "legacy": "U-Prox IP (API 2018 року)"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "push": { "name": "Push-підключення" },
+      "connected": { "name": "Зв'язок" },
+      "mains_failure": { "name": "Відсутнє живлення 220 В" },
+      "lock_released": { "name": "Замок" }
+    },
+    "button": {
+      "access_in": { "name": "Впустити" },
+      "access_out": { "name": "Випустити" },
+      "all_doors_normal": { "name": "Усі двері: норма" },
+      "all_doors_blocked": { "name": "Усі двері: блокування" },
+      "all_doors_free_pass": { "name": "Усі двері: вільний прохід" }
+    },
+    "event": {
+      "access": {
+        "name": "Прохід",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "access_granted": "Доступ дозволено",
+              "access_denied": "Доступ заборонено",
+              "exit_button": "Кнопка виходу",
+              "passage": "Прохід здійснено",
+              "not_passed": "Двері залишились закритими",
+              "mode_changed": "Зміна режиму",
+              "opened_by_operator": "Відчинено оператором",
+              "other": "Інше"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Режим",
+        "state": {
+          "normal": "Норма",
+          "blocked": "Блокування",
+          "free_pass": "Вільний прохід"
+        }
+      }
+    },
+    "sensor": {
+      "health": {
+        "name": "Стан",
+        "state": {
+          "disabled": "Заборонено",
+          "unknown": "Невідомо",
+          "disconnected": "Немає зв'язку",
+          "alarm": "Тривога",
+          "normal": "Норма",
+          "trouble": "Несправність"
+        }
+      },
+      "battery_level": {
+        "name": "Акумулятор",
+        "state": {
+          "unknown": "Невідомо",
+          "critical": "Критичний розряд",
+          "low": "Низький заряд",
+          "normal": "Норма",
+          "absent": "Відсутній"
+        }
+      },
+      "signal_strength": {
+        "name": "Рівень сигналу",
+        "state": {
+          "unknown": "Невідомо",
+          "weak": "Низький",
+          "normal": "Нормальний",
+          "good": "Хороший"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Сервер U-Prox відхилив команду: {error}"
+    },
+    "not_supported": {
+      "message": "Не підтримується цим сервером U-Prox: {error}"
+    }
+  },
+  "issues": {
+    "untested_version": {
+      "title": "Неперевірена версія сервера U-Prox",
+      "description": "Сервер {title} повідомляє версію {version}, з якою інтеграцію не перевіряли. Використовується профіль API «{profile}»; частина функцій може не працювати. Повідомте про проблеми, додавши діагностику інтеграції."
+    }
+  }
+}

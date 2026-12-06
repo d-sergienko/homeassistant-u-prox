@@ -1,0 +1,170 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "U-Prox server",
+        "description": "Connect to a U-Prox Web access control server. The user needs the \"Security: door control\" right to control doors.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "ssl": "Use HTTPS",
+          "verify_ssl": "Verify the SSL certificate",
+          "username": "User name",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "IP address or host name of the U-Prox Web server.",
+          "port": "Port of the web service, 40001 by default."
+        }
+      },
+      "no_door_control": {
+        "title": "No door control rights",
+        "description": "User {username} has no door control rights on this server. Doors and controllers will be monitored, but door control entities will not be created."
+      },
+      "reauth_confirm": {
+        "title": "Log in to {title} again",
+        "description": "The server rejected the saved credentials.",
+        "data": {
+          "username": "User name",
+          "password": "Password"
+        }
+      },
+      "reconfigure": {
+        "title": "Server address",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "ssl": "Use HTTPS",
+          "verify_ssl": "Verify the SSL certificate"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the U-Prox web service.",
+      "invalid_auth": "Invalid user name or password.",
+      "unsupported_version": "This version of the U-Prox server is not supported.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This server is already configured.",
+      "reauth_successful": "Credentials updated.",
+      "reconfigure_successful": "Server address updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "U-Prox options",
+        "data": {
+          "scan_interval": "Polling interval without push",
+          "resync_interval": "Full resync interval",
+          "api_profile": "API profile"
+        },
+        "data_description": {
+          "scan_interval": "Used only while the push connection is down.",
+          "resync_interval": "How often all data is reloaded while push works.",
+          "api_profile": "Leave \"Automatic\" unless told otherwise."
+        }
+      }
+    }
+  },
+  "selector": {
+    "api_profile": {
+      "options": {
+        "auto": "Automatic",
+        "v1_6": "U-Prox Web 1.6",
+        "legacy": "U-Prox IP (2018 API)"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "push": { "name": "Push connection" },
+      "connected": { "name": "Connection" },
+      "mains_failure": { "name": "Mains power failure" },
+      "lock_released": { "name": "Lock" }
+    },
+    "button": {
+      "access_in": { "name": "Let in" },
+      "access_out": { "name": "Let out" },
+      "all_doors_normal": { "name": "All doors: normal" },
+      "all_doors_blocked": { "name": "All doors: blocked" },
+      "all_doors_free_pass": { "name": "All doors: free pass" }
+    },
+    "event": {
+      "access": {
+        "name": "Access",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "access_granted": "Access granted",
+              "access_denied": "Access denied",
+              "exit_button": "Exit button",
+              "passage": "Passage",
+              "not_passed": "Door stayed closed",
+              "mode_changed": "Mode changed",
+              "opened_by_operator": "Opened by operator",
+              "other": "Other"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "normal": "Normal",
+          "blocked": "Blocked",
+          "free_pass": "Free pass"
+        }
+      }
+    },
+    "sensor": {
+      "health": {
+        "name": "Status",
+        "state": {
+          "disabled": "Disabled",
+          "unknown": "Unknown",
+          "disconnected": "Disconnected",
+          "alarm": "Alarm",
+          "normal": "Normal",
+          "trouble": "Trouble"
+        }
+      },
+      "battery_level": {
+        "name": "Battery",
+        "state": {
+          "unknown": "Unknown",
+          "critical": "Critical",
+          "low": "Low",
+          "normal": "Normal",
+          "absent": "Absent"
+        }
+      },
+      "signal_strength": {
+        "name": "Signal strength",
+        "state": {
+          "unknown": "Unknown",
+          "weak": "Weak",
+          "normal": "Normal",
+          "good": "Good"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "The U-Prox server rejected the command: {error}"
+    },
+    "not_supported": {
+      "message": "Not supported by this U-Prox server: {error}"
+    }
+  },
+  "issues": {
+    "untested_version": {
+      "title": "Untested U-Prox server version",
+      "description": "Server {title} reports version {version}, which this integration has not been tested with. The \"{profile}\" API profile is used; some features may not work. Please report problems together with the integration diagnostics."
+    }
+  }
+}
