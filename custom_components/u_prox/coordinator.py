@@ -10,9 +10,10 @@ import logging
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import Platform
 from homeassistant.core import Context, HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
@@ -219,10 +220,12 @@ class UProxCoordinator(DataUpdateCoordinator[Snapshot]):
         # The door's device, else the controller's (tamper, mains, ... events).
         if door is not None:
             identifier = item_identifier(self.config_entry, ItemKind.DOOR, door.token)
+            platform, key = Platform.EVENT, "access"
         else:
             identifier = item_identifier(
                 self.config_entry, ItemKind.CONTROLLER, event.controller_token
             )
+            platform, key = Platform.SENSOR, "health"
         device = dr.async_get(self.hass).async_get_device_by_identifier(
             identifier, self.config_entry.entry_id
         )
@@ -239,6 +242,10 @@ class UProxCoordinator(DataUpdateCoordinator[Snapshot]):
             "door_token": door.token if door else None,
             "door": door.name if door else None,
             "device_id": device_id,
+            # The logbook filters by integration through entity ids.
+            "entity_id": er.async_get(self.hass).async_get_entity_id(
+                platform, DOMAIN, f"{identifier[1]}_{key}"
+            ),
             "direction": direction.value if direction else None,
             "access_point_token": event.sender_token,
             "access_point": event.sender_name or None,

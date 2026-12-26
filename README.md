@@ -62,7 +62,7 @@ through the door's `event` entity. Categories: `access_granted`, `access_denied`
 `not_passed`, `exit_button`, `opened_by_operator`, `mode_changed`, `other`.
 
 Event data: `category`, `message`, `message_code`, `access_granted`, `door`, `door_token`,
-`device_id`, `direction` (`in` / `out`), `user`, `card` (the last 4 characters of the card code),
+`device_id`, `entity_id`, `direction` (`in` / `out`), `user`, `card` (the last 4 characters of the card code),
 `department`, `issued`, `controller`, `controller_token`, `access_point`, `access_point_token`,
 `event_token`, `entry_id`.
 

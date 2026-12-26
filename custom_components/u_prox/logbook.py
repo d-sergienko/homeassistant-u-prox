@@ -5,7 +5,11 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from homeassistant.components.logbook import LOGBOOK_ENTRY_MESSAGE, LOGBOOK_ENTRY_NAME
+from homeassistant.components.logbook import (
+    LOGBOOK_ENTRY_ENTITY_ID,
+    LOGBOOK_ENTRY_MESSAGE,
+    LOGBOOK_ENTRY_NAME,
+)
 from homeassistant.core import Event, HomeAssistant, callback
 
 from .const import DOMAIN, EVENT_ACCESS
@@ -29,7 +33,9 @@ def async_describe_events(
         who = [data["user"]] if data.get("user") else []
         if data.get("card"):
             who.append(f"{card_label} {data['card']}")
+        entity = data.get("entity_id")
         return {
+            **({LOGBOOK_ENTRY_ENTITY_ID: entity} if entity else {}),
             LOGBOOK_ENTRY_NAME: data.get("door")
             or data.get("access_point")
             or data.get("controller")

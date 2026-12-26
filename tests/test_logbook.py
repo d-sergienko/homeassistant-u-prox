@@ -83,7 +83,9 @@ async def test_pass_in_logbook(
     entries = await response.json()
 
     passes = [e for e in entries if e.get("domain") == DOMAIN]
-    assert [(e["name"], e["message"]) for e in passes] == [("Door 2", PASS_MESSAGE)]
-    (change,) = [e for e in entries if e.get("entity_id") == event_entity]
+    assert [(e["name"], e["message"], e["entity_id"]) for e in passes] == [
+        ("Door 2", PASS_MESSAGE, event_entity)
+    ]
+    (change,) = [e for e in entries if e.get("entity_id") == event_entity and "domain" not in e]
     assert change["context_event_type"] == EVENT_ACCESS
     assert change["context_message"] == PASS_MESSAGE
